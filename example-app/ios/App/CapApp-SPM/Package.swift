@@ -11,16 +11,15 @@ let package = Package(
             targets: ["CapApp-SPM"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", exact: "8.5.3"),
-        .package(name: "CapgoCapacitorAppIntents", path: "../../../node_modules/.bun/@capgo+capacitor-app-intents@file+..+5d3eaa9226ec709a/node_modules/@capgo/capacitor-app-intents"),
-        .package(name: "CapacitorSplashScreen", path: "../../../node_modules/.bun/@capacitor+splash-screen@8.0.2+9cf34ba37901b220/node_modules/@capacitor/splash-screen")
+        .package(name: "capacitor-ios", path: "../../../node_modules/@capacitor/ios"),
+        .package(name: "CapgoCapacitorAppIntents", path: "../../../node_modules/.bun/@capgo+capacitor-app-intents@file+..+3a7ef322fa77d354/node_modules/@capgo/capacitor-app-intents"),
+        .package(name: "CapacitorSplashScreen", path: "../../../node_modules/.bun/@capacitor+splash-screen@9.0.2+2e013bd82127cb03/node_modules/@capacitor/splash-screen")
     ],
     targets: [
         .target(
             name: "CapApp-SPM",
             dependencies: [
-                .product(name: "Capacitor", package: "capacitor-swift-pm"),
-                .product(name: "Cordova", package: "capacitor-swift-pm"),
+                .product(name: "Capacitor", package: "capacitor-ios"),
                 .product(name: "CapgoCapacitorAppIntents", package: "CapgoCapacitorAppIntents"),
                 .product(name: "CapacitorSplashScreen", package: "CapacitorSplashScreen")
             ]
