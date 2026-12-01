@@ -118,7 +118,21 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 | Plugin version | Capacitor | Maintained |
 | -------------- | --------- | ---------- |
-| v8.x           | v8.x      | Yes        |
+| v9.x | v9.x | Yes |
+| v8.x | v8.x | On demand |
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-app-intents` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-app-intents@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
 ## Install
 
@@ -181,7 +195,7 @@ node node_modules/@capgo/capacitor-app-intents/scripts/generate-app-shortcuts.mj
 
 Add the generated file to your iOS **App** target (not the plugin package). Link the plugin SPM package to the app so `CapgoDispatchAppIntent` resolves.
 
-On Capacitor 8, forward SceneDelegate quick actions and continued Spotlight activities using `CapgoAppIntentsLifecycle`. See `docs/ios-scene-integration.md`.
+On Capacitor 8.5 and later, forward SceneDelegate quick actions and continued Spotlight activities using `CapgoAppIntentsLifecycle`. See `docs/ios-scene-integration.md`.
 
 4. Rebuild the iOS app. Siri and Shortcuts read the generated `AppShortcutsProvider`.
 
