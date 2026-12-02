@@ -7,6 +7,11 @@ import {
   withInvocationCompletion,
 } from '@capgo/capacitor-app-intents';
 
+// @capgo/capacitor-updater has no Capacitor 9 release yet. No-op stand-in for the example app until it does.
+const CapacitorUpdater = {
+  notifyAppReady: async () => undefined,
+};
+
 const statusEl = document.getElementById('plugin-status');
 const siriChainEl = document.getElementById('siri-chain-status');
 const logEl = document.getElementById('invocation-log');
@@ -165,3 +170,9 @@ document.getElementById('mail-schema')?.addEventListener('click', async () => {
 });
 
 init();
+
+if (Capacitor.isNativePlatform()) {
+  CapacitorUpdater.notifyAppReady().catch((error) => {
+    console.error('Capgo notifyAppReady failed', error);
+  });
+}
